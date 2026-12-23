@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Nikon ViewNX and Workflow - some thoughts · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Nikon ViewNX and Workflow - some thoughts</h1><div class="article-meta"><time datetime="2010-03-11">11 Mar 2010</time><a href="../../../../category/workflow/index.html">Workflow</a></div></header><div class="prose"><p>Coming back after other activities have not left sufficient time - as the regular readers will have noticed - for my photography hobby. Looking at the state of my archive, which I do maintain in JPG format using the Photoshop Elements 5.0 photo browser, I was in for a surprise.</p>
+<p>I was missing about 5000 images I had taken in 2009 and 2010 from the archive. Not because Photoshop Elements somehow lost them, but because they actually never made it into the catalog - me being lazy. After I had had such a good grip on keywording the last 5 years, what had happened?</p>
+<p>Well, the switch from the D70 to the D300 back in mid-2008 rendered the Nikon software I had purchased for about 150€, Nikon Capture 4.4, useless. I was to upgrade to <a href="http://www.capturenx.com/" rel="noreferrer">CaptureNX</a>, which I did give a test run but found it to be too different from Capture 4.4 to consider an immediate upgrade back then - I wanted to have another (probably my 3rd or 4th) look at <a href="http://www.adobe.com/" rel="noreferrer">Adobe Lightroom</a>.</p>
+<p>So I reverted back to use the Nikon View software that Nikon ships with its cameras, and upgraded this to the ViewNX 1.0 (up to 1.5 since then) so it could understand the D300&#039;s RAW images. I found some very nice improvements in ViewNX over the original Nikon View (e.g. it keeps the 100% zoom when paging through images), so I changed my workflow to include ViewNX. Why didn&#039;t I shoot RAW and JPG in parallel? Well, the D70 was not powerful enough to provide high quality JPGs in-camera concurrent with writing the RAW, they were of only basic quality. So this was not an option. The D300 of course could, but looking at the space requirements of the new 12 Megapixel images, I chose to keep my old workflow shooting RAW only.</p>
+<p>What did I do different that prevented me from being diligent with my archival duties?</p>
+<p>Well, the workflow with Nikon Capture was:</p><ol>
+	<li>Import from CF card using Nikon Transfer copying into a directory within the RAW/2008 sub-directory</li>
+	<li>Immediately fire up Nikon Capture 4.4, and start the batch conversion to JPG on the newly imported images</li>
+	<li>Move the resulting JPG files over into the JPG/2008 folder hierarchy</li>
+	<li>Let Photoshop Elements detect the new files and import them - the JPG/2008 folder is among the watched folders of Photoshop Elements, so it will automatically offer to import them</li>
+	<li>Keyword the images in Elements</li>
+</ol><p>I tried to perform the same workflow with ViewNX, and conceptually it works just the same. But there is one subtle difference that is only required on a variant of the official workflow above, the so called <em>&quot;I was lazy&quot;</em> variant (which does happen more often than I like): I might have downloaded and browsed the images of multiple shoots before I start the keywording workflow. So the images have already been downloaded and placed into separate folders (one per shooting). Easy enough with Nikon Capture, its Tools... Batch dialog has a simple &quot;include subfolders&quot; checkbox which I used to let it process all folders, not just one. And there is the gotcha - Nikon ViewNX&#039;s export function can not do that.</p>
+<p>Now, this is really ridiculous as this requires probably only a dozen lines of source code by the programmers of ViewNX, and leaving this option away leaves those programming-illiterate out in the rain or with a huge amount of manual mouse work. Thank you, Nikon!</p>
+<p>I have fixed my problem with a self-written <a href="http://www.python.org/" rel="noreferrer">Python</a> script that performs the following actions:</p><ol>
+	<li>Scan through the RAW folder, to find subdirectories that exist there but not in the JPG hierarchy. Those must be the newly transferred (or forgotten) shootings that have no equivalent in the JPG archive.</li>
+	<li>For each of these folders, copy all RAW files into a single processing directory. Make sure not to touch the RAW directory, as this is the original data!</li>
+	<li>Then the manual step: Fire up Nikon ViewNX, select all files in the processing directory, and start the export to JPG (high quality setting). Go to sleep... I have measured a conversion rate of about 150 images per hour on my trusty 2003-PC.</li>
+	<li>Run the script again, it will now find the JPG images created, move them into the JPG archive hierarchy, and delete the RAW images.</li>
+</ol><p>Two tricks used here, as we programmers tend to do:</p><ol>
+	<li> I do not do a real copy of the RAW images, which would be really slow and expensive in terms of disk space, I rather use the <a href="http://www.cygwin.com/" rel="noreferrer">Cygwin</a> version of Python which can create <a href="http://en.wikipedia.org/wiki/Hard_link" rel="noreferrer">hard links</a> on the Windows file system using the os.link() function. This is a very quick operation that needs nearly no disk space, and ViewNX can&#039;t see that this is &quot;just&quot; a hard link and will process the image as normal.</li>
+	<li>Second trick is to keep the original directory name of the image - remember I do copy all RAW images into a single directory for ViewNX - as a prefix to the image name, so e.g. an image called 2008/20080130_D300_Ammersee/_DSC1234.NEF would be called 2008CCC20080130_D300AmmerseeCCC_DSC1234.NEF in the processing directory, with the CCC being my carefully chosen separator assuming that no image name contains the CCC character sequence. Moving the image to JPG, those separators are detected and replaced by the approriate slahes.</li>
+</ol><p>Script works nicely, ViewNX is chewing on the 5000+ file RAW backlog and I will have my archive up to date again.</p>
+<p><em>Lesson learned: When not in dire need of CF Card space, shoot both RAW and JPG!</em></p></div><section class="comments" id="comments"><h2>Reader comments</h2><article id="comment-965"><header><strong>alpenglow</strong> <time datetime="2011-01-09">9 Jan 2011</time></header><p>I noticed this post attracts quite a lot of visitors - no wonder given the functionality gap in ViewNX and ViewNX2. If anyone is interested, I could make my script available - let me know via an email to [email removed] if you would like to have it!</p></article></section><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2010/01/10/watch-this-markus-botzeks-slide-show/index.html"><span>Older post</span>Watch this - Markus Botzek&#039;s slide show</a><a href="../../../../2010/03/12/body-and-lens-selection-for-bird-photography/index.html"><span>Newer post</span>Body and lens selection for bird photography</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

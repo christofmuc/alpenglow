@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Geotagging II - Adding GPS location data to the photos · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Geotagging II - Adding GPS location data to the photos</h1><div class="article-meta"><time datetime="2009-06-02">2 Jun 2009</time><a href="../../../../category/workflow/index.html">Workflow</a><a href="../../../../tag/quote/index.html">Quote</a><a href="../../../../tag/freeware-tip/index.html">Freeware tip</a><a href="../../../../tag/geo-tagging/index.html">Geo-tagging</a><a href="../../../../tag/photo-location/index.html">Photo Location</a><a href="../../../../tag/photo/index.html">Photo</a></div></header><div class="prose"><p><code><a href="../../../../media/uploads/2009/06/tuscany.jpg" rel="noreferrer"><img src="../../../../media/uploads/2009/06/tuscany-300x199.jpg" alt="tuscany" width="300" height="199" loading="lazy" decoding="async"></a>
+</code>
+
+Wow - May is over as is my vacation :-( <em> </em>
+
+<em>Tempus fugit.</em>
+
+But of course I used the vacation for quite some photography, and also continued my engagement with geotagging. On our one week trip to beautiful Tuscany I had made sure to carry my Garmin Venture HC with my nearly all the time, switched on and set to record my track.
+
+Now I downloaded and cleaned up the track just as I outlined in my <a href="../../../../2009/05/06/geotagging-a-renewed-approach/index.html" rel="noreferrer">previous post on geotagging</a>, and will explain how to get the GPS information into the EXIF data of the photos!
+
+After some searching and trial of various software packages for this, most namely the freely available <a href="http://code.google.com/p/gpicsync/" rel="noreferrer">gpicsync</a> and a trial version of the commercial <a href="http://www.robogeo.com/home/" rel="noreferrer">RoboGeo</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>, I have settled for the also freely available <a href="http://www.geosetter.de/en/" rel="noreferrer">GeoSetter software.</a>
+
+When you start up GeoSetter, the default view shows you the image browser on the left hand side, and a map window on the right hand side. This is not the optimal setup for what we are trying to achieve, so I changed my view setup by turning off the Map (for now) using <em>CTRL-M </em>or the respective menu entry in the <em>View...</em> menu, and turn on the tracks window using <em>CTRL-T </em>or again the menu item for this.
+
+Now you need to locate the two data items you want to merge: In my case, I did:
+</p><ol>
+	<li>Browse to the directory on my hard disk where all JPEG images from Tuscany reside using the Explorer-like address bar. If you do this correctly, the thumbnails of your to-be-geotagged photos will appear, and the preview window will show a bigger version of the first photo.</li>
+	<li>Use the Tracks window to browse to and open the GPX file with the positional track information created in the <a href="../../../../2009/05/06/geotagging-a-renewed-approach/index.html" rel="noreferrer">previously outlined process</a>. You can additionally use the little checkboxes in the tracks window to turn off older waypoints or anonymous track information that you do not want to be used for geotagging. In my case, there were older waypoints in the GPS device I had used to relocate my favorite restaurants from my prior visits to Tuscany :-)
+So here is a screenshot of GeoSetter after I opened the two data locations:
+
+<a href="../../../../media/uploads/2009/06/geosetter1.png" rel="noreferrer"><img src="../../../../media/uploads/2009/06/geosetter1-300x240.png" alt="geosetter1" width="300" height="240" loading="lazy" decoding="async"></a></li>
+	<li>Remember my comment on making sure to synchronize the clocks between the GPS and the camera? Finally, this time I had remembered to do this <em>by taking a photo of my GPS device while it is showing a second-accurate current time.</em> We&#039;ll be using this photo shortly.</li>
+	<li>Now I was ready to perform the real geotagging: Starting with one picture first for the cautious, or do a <em>CTRL-A </em>in the thumbnail view to select all photos, and press <em>CTRL-G </em>or call the respective menu item <em>Images... Synchronize with GPS data file...</em> to open up the synchronization dialog. This will take a while to show up if you do it like I did with 897 images in one run, but GeoSetter is showing a nice progress bar while it retrieves the EXIF information from all the selected images.</li>
+	<li>Now, this dialog is quite a beast, but don&#039;t worry, I&#039;ll walk you through it. What I did:
+<ul>
+	<li>Selected <em>Synchronize with Visible Tracks </em>as we had already located the positional data we will be using.</li>
+</ul>
+<ul>
+	<li>Let GeoSetter <em>Interpolate Regarding Shoot Time With Last Or Next Position</em>, as this can improve accuracy of Geo information when the track log was not that dense (contained many data points).</li>
+	<li>Allowed for a maximum time difference of, let&#039;s say, 3600 seconds. If I stayed longer that that in one place, I might have left the GPS at home :-(</li>
+	<li>Used the <em>Use Time Zone </em>method, as I knew my camera&#039;s time zone (no jetlag going from Germany to Italy - how convenient!), and this is the only method that will allow for the picture of the GPS device to be loaded</li>
+	<li>Disabled the <em>Request Time Zone</em> checkbox as I knew the time zone - I rather selected the correct one in the combo box available for this.</li>
+	<li>Checked the <em>Add Time Zone over to Taken Date</em> check box to have GeoSetter add the time zone information to the EXIF shooting data so the information is in there once and for all.</li>
+	<li>And used the <em>Additional Time Adjustment Method </em>as described in the following paragraph!
+So I clicked on the <em>Adjust by Image Content...</em> button and simply enter the time displayed on the GPS device in your photo of it into the edit fields - in my case, this led to a time correction of my camera&#039;s time by -54 seconds. Not dramatic, but it helps to be precise once in a while.
+
+<a href="../../../../media/uploads/2009/06/geosetter3.png" rel="noreferrer"><img src="../../../../media/uploads/2009/06/geosetter3-300x216.png" alt="geosetter3" width="300" height="216" loading="lazy" decoding="async"></a>(Tip for this step: If you have selected the 897 images like I did and the photo of the GPS is neither the first nor the last image, better select <em>only the image of the GPS device </em>before pressing <em>CTRL-G</em> in step 4. This allows for doing this time calculation with the image, and later reuse the value found. GeoSetter makes it a bit hard to find the image of the GPS in the large image set selected).</li>
+</ul>
+</li>
+	<li>That&#039;s it! Easy, wasn&#039;t it? We&#039;re ready to press <em>Ok</em> in the large dialog displayed. For verification, here is the dialog after I had it filled out:<a href="../../../../media/uploads/2009/06/geosetter2.png" rel="noreferrer"><img src="../../../../media/uploads/2009/06/geosetter2-300x200.png" alt="geosetter2" width="300" height="200" loading="lazy" decoding="async">
+</a></li>
+	<li>All images for which a corresponding data point in the track was found are now marked in red in the thumbnail view and a latitude / longitude position is displayed next to it. The red color by the way indicates unsaved changes, so after a verification that all is well we should save the result of our work (well ok, it was more the work of the software).</li>
+	<li>For verification of an image&#039;s position, use the map window (turn back on pressing <em>CTRL-M</em>) by selecting only the image you want to find on the map, and press <em>CTRL-Z </em>(or use the curious looking glass icon in the map view&#039;s button row that shows only a single exclamation mark... I found using <em>CTRL-Z</em> works better for me):<span class="omitted-image missing-media">GeoSetter screenshot with map imagery omitted from this archive.</span>
+</li>
+	<li>The final step - don&#039;t forget to save the data! Just press <em>CTRL-S</em>!</li>
+</ol><p>By the way, for my 897 images I could automatically geo-locate only 782, and GeoSetter provided a nice warning about this. The setting of so many images at once took also a while on my old desktop machine, but if I don&#039;t have to work myself, I&#039;m fine with that.</p>
+<p>But the advantages of really <em>doing</em> geotagging don&#039;t stop with the display of the position where the photo was made on a map, so stay tuned...</p></div><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2009/05/06/geotagging-a-renewed-approach/index.html"><span>Older post</span>Geotagging - a renewed approach</a><a href="../../../../2009/06/03/geotagging-iii-how-to-associate-names-to-the-places-you-have-been-to/index.html"><span>Newer post</span>Geotagging III - how to associate names to the places you have been to</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

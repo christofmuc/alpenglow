@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Downloads · Alpenglow</title>
+<link rel="stylesheet" href="../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../archive/index.html">Archive</a><a href="../topics/index.html">Topics</a><a href="../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Downloads</h1></header><div class="prose"><p>Note: All content downloadable from alpenglow.info is copyright protected and licensed under the Creative Commons-Attribution-NonCommercial-ShareAlike License Germany version 3.0.</p>
+<p>See <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/de/" rel="noreferrer">http://creativecommons.org/licenses/by-nc-sa/3.0/de/</a></p><h2><strong>Photo Diskspace statistics script</strong></h2><p>I have written a script that will crawl your photo disk, and create statistics on how many megabyte were added which month in which format for which camera. This is really useful to predict the required disk space in the future, especially when making hard-disk buying decisions. I did so in <a href="../2009/02/24/move-to-texas/index.html" rel="noreferrer">2009</a> and <a href="../2010/04/10/delete-that-image/index.html" rel="noreferrer">2010</a>, and of course it made me buy a larger disk than I had originally planned.</p><h3><strong>Prerequisites</strong></h3><p>You will need two things to run this script successfully:</p><ol>
+	<li>A Python interpreter. I have tested version 2.5 and <strong>2.6</strong>, and both worked for me. Visit the <a href="http://python.org/" rel="noreferrer">Python.org home</a> and download the package suited for your operating system. Install following the instructions. I wouldn&#039;t expect the script to work with Python 3.</li>
+	<li>Phil Harvey&#039;s excellent <a href="http://www.sno.phy.queensu.ca/~phil/exiftool/" rel="noreferrer">Exiftool</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>. Download the executable version for your operating system. Install according to the instructions.</li>
+</ol><h3>Download</h3><p>Click here to download my script: photoSizeHistogram.zip <span class="unavailable">(archived download unavailable)</span></p><h3><strong>Instructions for use</strong></h3><p>After downloading and installing the two prerequisite packages as detailed above, download the statistics script, unzip it, and put onto your disk where you will find it. Caveat: We are going to use the command line for this, so fasten your seat belt! The following steps worked for me:</p><ol>
+	<li>First, open the photoSizeHistogram.py script using a text editor. We need to tell it where it can find the Exiftool we have just installed. Look for the line that reads
+<pre>exiftool = &#039;F:/Fotos/exiftool.exe&#039;</pre>
+somewhere close to the top of the script. Edit the path to point to the Exiftool on your computer. <strong>Warning</strong>: If your exiftool executable is called &quot;exiftool(-k).exe&quot; or similar, please rename it to exiftool.exe, else the tool will pause waiting for a keypress after every invocation. This is useful for drag and drop usage, but not for the automation we are intending to do.</li>
+	<li>Now, open a command line, and change the directory to the top level directory of the photo tree you want to calculate the statistics for. For me, this looks like this:
+<pre>f:\Fotos&gt; c:\apps\python2.6\python.exe
+   f:\scripts\photoSizeHistogram.py &gt; statistics_2011.csv</pre>
+Adapt to your local environment, and make sure to enter everything in one line. This will run the script, which will emit some progress messages when it enters a new directory, and will create a CSV file called statistics_2010.csv in the photo directory. As it is actually extracting EXIF data from all photos, this can take some time. It ran for 3 hours on my old PC with about 100000 files.</li>
+	<li>Open the created CSV file with the spreadsheet of your choice (I use <a href="http://www.openoffice.org/" rel="noreferrer">OpenOffice</a>), and feel free to visualize in any way you like. The CSV file contains one column per camera and file type combination detected, and one line for each month where data was found. The numbers are the megabytes created in the corresponding month.</li>
+</ol><h3>Configurability</h3><p>Now, this script still is pretty basic, but what you will like to do if you do not use a Nikon DSLR is to change the line that contains the valid file extensions that the script will try to open. Use the text editor and change the line</p><pre>valid_extensions = [&quot;nef&quot;, &quot;jpg&quot;, &quot;cr2&quot;]</pre><p>to your file name extensions.  You might also want to explore different axis, and change the exif tags that are used to create the columns of the output. They are listed in the line with</p><pre>bin_tags = [&quot;Camera Model Name&quot;, &quot;File Type&quot;]</pre><p>For example, if you do not care about the file type and just want to sum up per camera, just change the line to read</p><pre>bin_tags = [&quot;Camera Model Name&quot;]</pre><p>and you should be fine.</p></div></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

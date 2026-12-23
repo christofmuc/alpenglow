@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Geotagging III - how to associate names to the places you have been to · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Geotagging III - how to associate names to the places you have been to</h1><div class="article-meta"><time datetime="2009-06-03">3 Jun 2009</time><a href="../../../../category/workflow/index.html">Workflow</a><a href="../../../../tag/photo/index.html">Photo</a><a href="../../../../tag/photo-location/index.html">Photo Location</a><a href="../../../../tag/geo-tagging/index.html">Geo-tagging</a></div></header><div class="prose"><p>As promised, here is the continuation of the series on my geotagging workflow!</p>
+<p>Now, after steps <a href="../../../../2009/05/06/geotagging-a-renewed-approach/index.html" rel="noreferrer">one</a> and <a href="../../../../2009/06/02/geotagging-ii-adding-gps-location-data-to-the-photos/index.html" rel="noreferrer">two</a>, I had my photos on disk with the GPS latitude and longitude position (and altitude) embedded within the JPG files. Specialized applications like <a href="http://geosetter.de/en" rel="noreferrer">GeoSetter</a> would allow to open a Google Maps window at the location where the photo was taken, or offer export capabilities into Google Earth to place the photos onto the virtual globe.</p>
+<p>But, my image archive is organized using keywords, and I usually manually tag images (add keywords) with the names of the places I have been. For instance, with a single click I can extract all images I have made in the Berchtesgaden alps area from my archive. I certainly wouldn&#039;t want to fly around on Google Earth and virtually travel to Berchtesgaden in order to find them - so what good do those latitude / longitude coordinates do?</p>
+<p>So, for example, I&#039;d like the computer to automatically tag and file the following image of one of my absolute favorite places in Italy with the keywords: <em>Italy, Tuscany, Castelnuovo dell&#039;Abbate, Sant&#039;Antimo.</em></p><p><em><a href="../../../../media/uploads/2009/06/antimo.jpg" rel="noreferrer"><img src="../../../../media/uploads/2009/06/antimo-300x199.jpg" alt="antimo" width="300" height="199" loading="lazy" decoding="async"></a>
+</em>
+
+As often today, out there the web already has the solution: Services like <a href="http://www.geonames.org/" rel="noreferrer">GeoNames</a>, which usually are for finding the geo coordinates for a street address (something every car navigation system excels at), also offer a service which technically is called a <em>reverse lookup: </em>You would use this service if you know the geo coordinates of a place, <em>but want to know the name of it</em>. Or even the street address. And this is exactly what the photographer needs, right?
+
+If you visit their website at <a href="http://www.geonames.org/" rel="noreferrer">GeoNames.org</a>, you will not find the reverse lookup easily (because this is not the use case they have built their web site for). But if you technically savvy reader browse to the Download / Webservice page, you will find the documentation for the <a href="http://www.geonames.org/export/reverse-geocoding.html" rel="noreferrer">reverse geocoding services</a>. Now, for example, we could ask the friendly site for the name of a location I had on one of my images, namely 43,049N and 11,489E. This would be coded into an URL, and you can click on this to see the answer of geonames.org: <a href="http://ws.geonames.org/findNearbyPlaceName?lat=43.049&amp;lng=11.489" rel="noreferrer">http://ws.geonames.org/findNearbyPlaceName?lat=43.049&amp;lng=11.489</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>
+
+Now, don&#039;t get scared. What you are looking at is the computerized reply of geonames.org telling you that this is a place in Italy with the name of Montalcino, home of the wonderful Rossos and Brunello red wines (Ups, it forgot to mention that! But it would, fasten your seatbelts, if we had asked <a href="http://ws.geonames.org/findNearbyWikipedia?lat=43.049&amp;lng=11.489" rel="noreferrer"><em>the right question</em></a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>). But web services are really for computers to talk to each other, and not us to try to do this for the 897 photos I brought from Tuscany.
+
+The good news is: This is how it works, and Friedemann Schmidt, the author of the GeoSetter software, has already built this function into GeoSetter!
+
+Here is how I got the names of the places as keywords into my photos&#039; metadata using GeoSetter:
+</p><ol>
+	<li>I opened the folder with the photos from step 2, and GeoSetter displayed for those that had successfully received geo-coordinates the latitude longitude pair in the thumbnails&#039; subtitle.</li>
+	<li>So, bold as I was,  I again selected all photos using <em>CTRL-A</em> and then called the <em>Images... Edit Data...</em> menu item (or pressed <em>CTRL-E ).</em></li>
+	<li>In the dialog box that popped up, GeoSetter effectively allowed to change all data points of the images. In the Location tab, it has a <em>Get from Web</em> and a <em>Get All From Web</em> button. The latter is only enabled when more than one photo is selected. Here is a screenshot of a successful run of <em>Get From Web</em> for a single photo:<a href="../../../../media/uploads/2009/06/geosetter5.png" rel="noreferrer"><img src="../../../../media/uploads/2009/06/geosetter5-300x240.png" alt="geosetter5" width="300" height="240" loading="lazy" decoding="async"></a></li>
+	<li>So I pressed <em>Get All From Web...</em> and the magic started.</li>
+	<li>Theoretically, I would have been done here and could just press <em>CTRL-S</em> again to save the data GeoSetter added to the images. There were two complications, though:
+<ul>
+	<li>GeoSetter lost connection to the GeoNames webservice once in a while, making the processing of such a large batch of photos a bit of a stretch. This problem can be mitigated by increasing the WebServices timeout in the <em>File... Settings... </em>menu item&#039;s dialog window in the <em>Internet </em>tab, entry box labeled <em>Timeout</em> <em>for Web Services</em>. I increased that number to 50, which fixed the problem for me.</li>
+	<li>For some places, obviously GeoNames did not answer with a unique place name, but with multiple possibilities. Seems logical, as I could have been right between two cities, so how should it know? The one problem was that GeoSetter did offer the option to say <em>Select for All</em>, but this led to all images being assigned the one selection I had made. So if it is unsure whether an image should be attributed to Montalcino, I had to confirm it image by image, because if I pressed the <em>Select for all</em> button, it would take that answer also for the images where it was unsure if they were in Siena... This leads to quite some clicking when doing many images at once.</li>
+</ul>
+</li>
+	<li>Now, press <em>CTRL-S</em> to save your work, and exit GeoSetter.</li>
+</ol><p><em>BTW, the save operation of GeoSetter does keep your original JPG file in case it screws up. It is a good idea to try out these more bleeding edge workflows only on copies of your images, not your originals! I always photograph raws, and run the geocoding on the JPGs I am creating for the image archive, so I still have the raw file in case the JPG breaks.</em><strong><br>
+</strong></p>
+<p>Done. After that, I did import the images as usual into my Photoshop Elements 5 image archive, and the tricks and hoops to jump through for that to work smoothly shall be part of another story to be told another day - maybe <em>your</em> favorite image archive works just as we all would envision it to work.</p></div><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2009/06/02/geotagging-ii-adding-gps-location-data-to-the-photos/index.html"><span>Older post</span>Geotagging II - Adding GPS location data to the photos</a><a href="../../../../2009/06/17/a-pro-photographer%E2%80%99s-walk-through-the-zoo-ii/index.html"><span>Newer post</span>A pro photographer’s walk through the zoo (II)</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

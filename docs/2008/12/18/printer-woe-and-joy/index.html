@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Printer woe and joy · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Printer woe and joy</h1><div class="article-meta"><time datetime="2008-12-18">18 Dec 2008</time><a href="../../../../category/gear/index.html">Gear</a><a href="../../../../tag/fine-art-printing/index.html">Fine Art Printing</a></div></header><div class="prose"><p>Last Friday, unpacking my new printer:</p>
+<p>Uff. The first impression the HP 8850 I bought made was not a good one, I have to tell you. After having installed everything out of the box as instructed, including shaking of printer heads which gave me a quizzical look from my wife, I started to print and - ran into USB connection / offline problems. The printer would appear - in the midst of a print job - to go offline and come back immediately. Unnecessary to say that this screwed every print.</p>
+<p>Now, my first reaction: Shit! This is exactly the behavior one sales guy in the store had told me about for the 8850, and this was why he recommended I get the 9180 with it&#039;s Ethernet port. 150€ extra I didn&#039;t want to spend. Should I have made a mistake? Well, I have grown up with computers (and my beloved Citizen 120d 8-needle dot matrix printer), so I persisted.</p>
+<p>Despite the message from the HP updater tool that it looked and couldn&#039;t find any updates for my product, I visited the HP support web page, and what do they have? A &quot;critical update to enhance network and USB connectivity reliability&quot;. Well. Never use the software they ship with the hardware, always get fresh one from the Internet. Sigh. If you are looking for it, it&#039;s <a href="http://h10025.www1.hp.com/ewfrf/wc/softwareList?os=228&amp;lc=en&amp;dlc=en&amp;cc=us&amp;lang=en&amp;product=3380539" rel="noreferrer">out there</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>. So why did the damn HP updater software not find that one? That&#039;s what it was meant to do, right?</p>
+<p>Downloaded and installed the stand-alone driver suite and the USB patch. Installed both. Took a deep breath. Printed. Worked! Joy! Success! Triumph! Man wins over machine!</p>
+<p>Then, shock: second problem! Now it&#039;s printing, but the print had banding effects in the direction the print head is moving. Obviously, some nozzle / ink flow problem. Read through some forum entries, and figured that this can a) happen with any printer, even an Epson, b) sometimes depends on paper type, c) might be a clogged nozzle or whatever that can be removed by a cleansing cycle.</p>
+<p>Hmm, I didn&#039;t want to spend so much ink, but as I still have to decide whether I keep the printer or will send it back within the 14 day grace period (which is your right in Germany for online sales), I will bite the bullet and give it a thorough cleaning. Gosh! No toolbox, nor printer tool. The reinstallation of the printer driver had removed not only the obnoxious HP driver not working but also the printer tool box with all the maintenance tools.</p>
+<p>Reinstall again. This time from the full blown file</p>
+<p><em>100_230_PS_BSIZE_03_B8800_Full_NonNet_enu.exe</em>.</p>
+<p>Immediately applied that USB patch afterwards. Prepared to waste ink by running through this additional clean cycle. But wait, why bother. Let&#039;s first try some more paper types.</p>
+<p>And what happens? Banding problem gone without any doing. Seems I had cut short on shaking the print heads, and that problem cured itself after some A4 pages of printing :-)</p>
+<p>So I happily printed all weekend...</p></div><section class="comments" id="comments"><h2>Reader comments</h2><article id="comment-597"><header><strong>alpenglow</strong> <time datetime="2010-07-24">24 Jul 2010</time></header><p>Strangely enough, the same problem with the printer connection issue reappeared. At some time earlier this year, the USB connection loss / connection flapping came back, rendering the printer nearly useless - who wants to insert a 3€ fine art paper into a printer that will undoubtably abort in the middle of the print?<br>
+<br>
+After spending some nights to deinstall / reinstall, trying to find newer versions of the HP driver software for the HP 8850 PhotosmartPro (of which there are none) and calling HP support (who refused to help, because the printer just has a one year warrenty - didn&#039;t know this was legal in the EU), I even turned to extreme means - I reinstalled a fresh Windows XP on a second drive.<br>
+<br>
+Guess what? Same problem. Until I remembered my posting here and followed my own instructions... which worked again.<br>
+<br>
+Missing from the post above: The file name of the critical USB fix that you need to get the printer to work is slp_dd_hathi_110_010.exe, and it is found on the HP website mentioned in the article.<br>
+<br>
+Hope that helps someone, if HP doesn&#039;t.</p></article><article id="comment-1262"><header><strong>christof</strong> <time datetime="2011-07-17">17 Jul 2011</time></header><p>Some more detail on the HP 8850 connection problem: Later I also found out that the USB connection problems were related to the USB bus switching back to USB 1.1. I once got an error message from the newly installed Windows XP that &quot;my USB connection was working in compability mode&quot; or similar. This led me to discover that I needed to unplug *all other USB devices* from my computer, to give the HP 8850 access to the whole bus. This is certainly suboptimal, but it cured the problem.</p></article></section><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2008/12/12/i-did-it-my-new-printer-is-here/index.html"><span>Older post</span>I did it! My new printer is here!</a><a href="../../../../2008/12/21/a-walk-in-the-rain/index.html"><span>Newer post</span>A walk in the rain</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

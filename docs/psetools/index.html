@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>PSEtools · Alpenglow</title>
+<link rel="stylesheet" href="../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../archive/index.html">Archive</a><a href="../topics/index.html">Topics</a><a href="../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>PSEtools</h1></header><div class="prose"><figure><span class="missing-media">Image unavailable in the backup: Download Now</span> <span class="unavailable">(archived download unavailable)</span><figcaption>Download Now</figcaption></figure><p>Note: The PSEtools script from alpenglow.info is copyright protected and licensed under the Attribution-NonCommercial-NoDerivs-Unported License version 3.0. <a href="http://creativecommons.org/licenses/by-nc-nd/3.0/" rel="noreferrer">Click here for more info</a>.</p><h2>Converting Lightroom/Bridge keywords to Photoshop Elements and vice versa</h2><p>The Problem: Adobe Lightroom and Adobe Bridge offer a hierarchy of keywords to tag your photos. Photoshop Element does as well. Although all are Adobe products, the file formats for transferring the keyword hierarchies are incompatible.</p>
+<p>The Solution: I wrote a small command line tool that will convert the file formats into each other, read on to learn more.</p>
+<p><em>My special thanks go to Dr. Ulrich Mäck, who in the first place is responsible for this little tool finally getting published, and who trusted me being able to get this done, providing me great and challenging test data on the way :-)! </em></p><h2>Installation of &quot;writeTags&quot; on Windows</h2><p>The little program is written in the Python programming language. In order to run my program, you will need to perform some simple steps:</p><ol>
+	<li>You need a working installation of <em>Python 2.7</em>. You can get it from <a href="http://www.python.org" rel="noreferrer">www.python.org</a> or directly with the Windows installer here: <a href="http://python.org/ftp/python/2.7.1/python-2.7.1.msi" rel="noreferrer">http://python.org/ftp/python/2.7.1/python-2.7.1.msi.</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span></li>
+	<li>Additionally you will need to install the <em>setuptools</em> for Python, which you can get here: <a href="http://pypi.python.org/pypi/setuptools" rel="noreferrer">http://pypi.python.org/pypi/setuptools</a></li>
+	<li> Download and run the Windows installer of the PSEtools you can download here: psetools-0.4.win32.exe <span class="unavailable">(archived download unavailable)</span></li>
+</ol><h2>Installation of &quot;writeTags&quot; on Mac OS</h2><p>The little program is written in the Python programming language. Even on a Mac, in  order to run my program, you will need to perform some simple steps:</p><ol>
+	<li>You need a working installation of <em>Python 2.7</em>. You can get it from <a href="http://www.python.org" rel="noreferrer">www.python.org</a>. Follow the installation instructions there.</li>
+	<li>Additionally you will need to install the <em>setuptools</em> for Python, which you can get here: <a href="http://pypi.python.org/pypi/setuptools" rel="noreferrer">http://pypi.python.org/pypi/setuptools</a></li>
+	<li>Now download my psetools.egg <span class="unavailable">(archived download unavailable)</span>, and store it in a location where you will find again.</li>
+	<li>Open a command line and type (assuming e.g. you placed your Python into <em>/opt/python/bin</em> and the psetools.egg file into <em>~/writeTags</em>):
+<pre>~/writeTags&gt; easy_install psetools-0.4-py2.7.egg</pre>
+</li>
+	<li>This will start a small download and install the program into the <em>scripts</em> directory of your Python 2.7.</li>
+</ol><p>Done!</p><h2>Usage Instructions</h2><p>If you managed the install the usage of the tool will be surprisingly simple ;-)</p><h3>Photoshop Elements to Lightroom/Bridge</h3><p>Converting the Photoshop Elements tags to use them in Adobe Lightroom/Bridge, assuming you have a tag file from Photoshop Elements called <em>mypsetags.xml</em>:</p><pre>c:\psedata&gt; c:\python2.7.1\scripts\writeTags.exe mypestags.xml converted</pre><p>This will instruct the program to read the file <em>mypsetags.xml </em>and create three files called <em>converted.xml</em>, <em>converted.txt</em>, and <em>converted.bridge.txt</em>. Each of these files contains the same tag hierachy in a different format:</p><ul>
+	<li>The <em>converted.xml</em> is another version of the PSE file - you can safely delete it as it will not contain the tags&#039; icons anyway.</li>
+	<li>The <em>converted.txt</em> is a simple text file in a file format suited for merging tag hierarchies - just concatenate multiple hierarchies in this format into a single file and run again through writeTags to get a combined file. Useful if you want to merge e.g. multiple different Lightroom keyword hierarchies.</li>
+	<li>The <em>converted.bridge.txt</em> finally is the file suited to be imported by Bridge&#039;s &quot;Import&quot; command (again, to be found in a tiny drop down menu right above the Keyword tab). I suspect Lightroom has a similar menu somewhere, the file format is the same for Bridge and for Lightroom.</li>
+</ul><p>Done!</p><h3>Lightroom/Bridge to Photoshop Elements</h3><p>I&#039;m sure you guessed it by now - just follow the instructions above in reverse order:</p><ol>
+	<li>Export your keywords using the &quot;Export&quot; menu in Lightroom</li>
+	<li>Run the <em>writeTags.exe</em> with two parameters: First one is the file you just created, the second one the filename stub for the three output files that will be created.</li>
+	<li>Pick the xml file create when importing using PSE&#039;s &quot;New... From File...&quot; tag command.</li>
+</ol><p>Done!</p><h2>How to get a tag file from Photoshop Elements</h2><p>I actually didn&#039;t know this for quite some time, but PSE can export the whole tag hierarchy conveniently into a file: Startup the Photoshop Elements organizer. The function to export the tags is located in the drop down menu called &quot;New...&quot; right above the tag tree. If you expand the menu you will find a menu item called &quot;save tags to file&quot; (or similar, I got a German PSE...).</p><ol>
+	<li>Call this function, select &quot;All tags&quot; or you can even limit the export to a certain subtree.</li>
+	<li>Click Ok</li>
+	<li>Browse to a suitable destination directory and enter the filename, e.g. <em>mypsetags.xml</em>, and click Ok.</li>
+</ol><p>Done!</p></div></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

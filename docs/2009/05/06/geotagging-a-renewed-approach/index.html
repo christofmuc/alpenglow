@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Geotagging - a renewed approach · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>Geotagging - a renewed approach</h1><div class="article-meta"><time datetime="2009-05-06">6 May 2009</time><a href="../../../../category/workflow/index.html">Workflow</a><a href="../../../../tag/quote/index.html">Quote</a><a href="../../../../tag/freeware-tip/index.html">Freeware tip</a><a href="../../../../tag/geo-tagging/index.html">Geo-tagging</a></div></header><div class="prose"><p>Many times I have already made the attempt to utilize geo-tagging - the use of a GPS geo location device to &quot;tag&quot; or mark the location a photo had been taken. I have been a regular and enthusiastic user of <a href="http://www.garmin.com/garmin/cms/site/us/onthetrail/" rel="noreferrer">Garmin GPS devices</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span> since the year 2000, when I bought my first $99 Garmin eTrex - the little yellow box that faithfully helped me to find the hiking track on some mountain meadow or my car&#039;s parking spot in a large unknown city.</p>
+<p>The basic idea for geo-tagging is actually simple: If you carry a (powered on) GPS device with you while you are taking photos, and that device has any kind of track logging mechanism, you can combine the information from the GPS tracker with the photo, use a location lookup service in the Internet to find out the street address for the longitude / latitude position the GPS recorded (now that sounds awfully simple, doesn&#039;t it?), and tag your photos (read: add keywords) with the address information for easy searchability in your image archive.</p>
+<p>The logical connection between a photo and the GPS track can either be made by the time stamp each photo and GPS track has - given that you somehow sync the clocks of the GPS and the camera - or by a cable connection between the GPS and the camera which allows the camera itself to write the position information into the photo right when it arrives on your memory card.</p>
+<p>As I had always <em>only planned </em>to do some geo-tagging, I had carried the GPS tracking device with me while taking pictures, and dutifully saved the track path data on my hard disk. I had not really prepared the data for geo-tagging, nor had I connected the GPS device and the camera itself. So I had implicitly chosen the first approach: I have photos on my hard drive with the EXIF information when the photo had been taken, and I got GPX files for my location information for many days in the past 8 years - not all of them will have accompanying photos...</p>
+<p>The challenge to clean this mess up will be documented in a series of posts where I will outline the software I use, and the solutions I find.</p>
+<p>So to get back into geo-tagging and GPS-device-using mood I had recorded a track last Saturday on a bike tour that was really meant to explore the bike route from my home to the Ismaninger Speichersee birding area. I did not take my camera with me this time, but let&#039;s see how far can we get in terms of visualizing the trip.</p>
+<p>For read out of the track data from the GPS device to the desktop computer, I am since many years using  the freeware program <a href="http://www.easygps.com/" rel="noreferrer">EasyGPS</a> from Topografix. This nice tool has the advantage of fully supporting the GPX file format for GPS data, which is XML-based and can be read and written by many different GPS-related software packages, as we will see.</p>
+<p><a href="../../../../media/uploads/2009/05/easygps.png" rel="noreferrer"><img src="../../../../media/uploads/2009/05/easygps-300x240.png" alt="EasyGPS" width="300" height="240" loading="lazy" decoding="async"></a></p>
+<p>So when I fire up EasyGPS:</p><ul>
+	<li>The only thing I do is to click on &quot;Receive&quot;, select the <em>Tracks </em>checkbox in the dialog box and click on OK. With the Garmin Venture HC I am now using and which sports a USB interface, the resulting download takes only a few seconds.</li>
+	<li>The resulting track data is stored on disk calling <em>File... Save...</em> from the menu, and selecting a directory where all my GPX GPS data files reside. I use an ISO timestamp time prefix in the form <em>20090506-explanationOfTrack.gpx</em> filename to allow easy sorting of the directory.</li>
+</ul><p>The one challenge is that the EasyGPS will always download <strong>all data</strong> from the GPS device, so if you had not cleared out the device&#039;s memory before recording a new track, you will end up with replicate data in the new file with the last one you downloaded. We will clean that up with the second software package:</p>
+<p>For doing anything interesting with the track data (remember, no photos yet!) I use the also freely available tool GPS-Track-Analyse.NET from <a href="http://www.gps-freeware.de/" rel="noreferrer">gps-freeware.de</a> <span class="link-note" title="The original URL could not be verified and may still work in your browser. Checked December 2026.">[link unverified]</span>. Sorry, no international translations available as far as I can see, it seems to have a German website only. But Dietmar Domin, who has developed the tool and is maintaining this web page might be able to help you as he had requests and downloads from all over the world already!</p>
+<p><a href="../../../../media/uploads/2009/05/gps-track-analyse.png" rel="noreferrer"><img src="../../../../media/uploads/2009/05/gps-track-analyse-300x240.png" alt="gps-track-analyse" width="300" height="240" loading="lazy" decoding="async"></a></p>
+<p>So what I do in GPS-Track-Analyse after I opened the GPX file I just saved with EasyGPS:</p><ul>
+	<li>Scan the list of tracks in the middle window to determine if there is old data from previous sessions in the file (because I forgot to clean the GPS device&#039;s memory before starting the new trip), and whether the device somehow has broken up my trip into multiple pieces (which can happen when the device was turned off, or has lost satellite reception for too long).</li>
+	<li>The stale track data I just delete by clicking on the list item with the right mouse button, and select <em>Track löschen</em> to get rid of it.</li>
+	<li>The fragmented tracks can be reconnected by using the right-click menu item <em>Verbinden</em>, and selecting all fragments to be put into one track. I usually rely on the time information to determine if a track needs to be merged or not (I seldom have more than one track per day that should not be connected).</li>
+	<li>After this cleanup, I do revisit the smoothness of the height data recorded and might choose to smoothen this a little bit with the <em>Trackpoints bearbeiten... Höhenprofil glätten... </em>menu item. This is especially important for the tracks recorded with my old Garmin eTrex - the new chipset of the Garmin Venture HC (the &quot;H&quot; in the product name indicates it has this new chipset) is delivering <strong>much better</strong> data for this application in every respect. If you don&#039;t have one of the H models yet, go out and get it now! You won&#039;t believe the improvement in terms of accuracy and speed over the old models until you see it.</li>
+	<li>Save your work into a new GPX file. Remember, Al says &lt;start of quote&gt; <em>save early, safe often</em>. &lt;end of quote&gt;</li>
+</ul><p>The exciting part starts only now: Use the <em>Export</em> function to create a file with your track for Google Earth. I do select the KMZ Archive, use the speed for the color of the track and turn off the trackpoints. The application will open Google Earth with your track in all it&#039;s beauty, and from there you can save it to a KML or KMZ file that you can share with others.</p>
+<p>As an example, here is a map of my my 30 km bike tour from last Saturday, where we were touching (but not circling) the Ramsar area Ismaninger Speichersee.</p>
+<p>click here <span class="unavailable">(archived download unavailable)</span></p>
+<p>The color shows my speed with green being slowest and red being fastest. I will spare you the legend and min/max values :-)</p>
+<p>To be continued...</p></div><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2009/04/26/a-pro-photographers-walk-through-the-zoo-i/index.html"><span>Older post</span>A pro photographer&#039;s walk through the zoo (I)</a><a href="../../../../2009/06/02/geotagging-ii-adding-gps-location-data-to-the-photos/index.html"><span>Newer post</span>Geotagging II - Adding GPS location data to the photos</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>

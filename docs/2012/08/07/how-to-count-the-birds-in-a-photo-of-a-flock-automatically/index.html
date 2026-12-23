@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How to count the birds in a photo of a flock - automatically! · Alpenglow</title>
+<link rel="stylesheet" href="../../../../assets/alpenglow.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="../../../../index.html">Alpenglow</a>
+    <nav aria-label="Main"><a href="../../../../archive/index.html">Archive</a><a href="../../../../topics/index.html">Topics</a><a href="../../../../about/index.html">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<article class="article"><header class="article-heading"><h1>How to count the birds in a photo of a flock - automatically!</h1><div class="article-meta"><time datetime="2012-08-07">7 Aug 2012</time><a href="../../../../tag/bird-census/index.html">Bird Census</a><a href="../../../../category/how-tos/index.html">How Tos</a><a href="../../../../category/post/index.html">Post Production</a><a href="../../../../tag/birding-location/index.html">Birding Location</a><a href="../../../../tag/software-tip/index.html">software tip</a><a href="../../../../tag/winter/index.html">winter</a><a href="../../../../tag/wildlife/index.html">Wildlife</a><a href="../../../../tag/image-analysis/index.html">Image Analysis</a><a href="../../../../tag/quote/index.html">Quote</a></div></header><div class="prose"><p>Every now and then I look at photos I have taken of a flock of birds, and start wondering just <em>how many</em> birds are in that flock? Of course experienced bird counters might be quick with an estimate, but to the untrained eye it is very, very hard to give an answer.</p>
+<p>Take for example this picture taken on a cold winter day of a flock of rooks. They are coming each winter into the <em>Maximiliansanlagen</em> park on the banks of the Isar river right inside Munich, actually just next to the <a href="http://en.wikipedia.org/wiki/Angel_of_Peace" rel="noreferrer">Friedensengel</a> tourist spot. You can witness a spectactular fly in every evening in winter time just before the sun sets.</p>
+<p><a href="../../../../media/uploads/2012/08/CR_rooks_DSC95481.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/CR_rooks_DSC95481-512x340.jpg" alt="Rooks flying in" width="512" height="340" loading="lazy" decoding="async"></a></p>
+<p>I deliberately dragged the shutter to 1/30 second to get some nice blur in the birds, and have the sharp branches of the trees in the foreground (well, bottom of the image at least).</p>
+<p>Now to the curious question - how many birds are this? I really didn&#039;t want to start counting myself, so being a computer scientist by profession... there is software to help. The problem presented itself just like one of this biology research problems to count things in microscope images, so I started googling... and found the solution.</p>
+<p>The freely available software <a href="http://rsbweb.nih.gov/ij/index.html" rel="noreferrer">ImageJ</a> <a class="link-note" href="https://imagej.net/ij/" title="Open the current location of this resource. Checked December 2026." rel="noreferrer">[new location]</a>, developed by Wayne Rasband at the National Institute of Mental Health, Bethesda, Maryland, and put into the public domain, is a real scientific image processing toolkit suited for our purpose. Don&#039;t be scared, it even runs on Macs and has a nice and simple installer.</p>
+<p>So firing up the software and loading the image above, it actually takes only some tiny processing steps to get the answer to our question:</p><ol>
+	<li>First I converted the image to a greyscale image, using the Image... Type... 8 bit menu item (yes, it&#039;s exactly like your photoshop!)</li>
+	<li>Then I set up a threshold using the Image... Adjust.... Threshold function. I now made sure each bird keeps at least some &quot;red pixels&quot; (under the threshold), but not too much to have birds touching each other. 130 worked fine for me, here is how the mask looked like:<a href="../../../../media/uploads/2012/08/CR_rooks_DSC9548_threshold_130.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/CR_rooks_DSC9548_threshold_130-512x336.jpg" alt="Threshold 130 mask" width="512" height="336" loading="lazy" decoding="async"></a></li>
+	<li>Pressed apply to convert the image into an image of pure black and white, with the birds being black and the sky being white:<a href="../../../../media/uploads/2012/08/CR_rooks_DSC9548_binary.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/CR_rooks_DSC9548_binary-512x338.jpg" alt="Binary image of rooks" width="512" height="338" loading="lazy" decoding="async"></a></li>
+	<li>Now for beginners - the trees would give me trouble in the final step, so I used the freehand selection tool from the icon toolbar of ImageJ to circle the area of the birds which have only the sky as a background. I omitted the birds behind the trees, which for an estimate is probably ok. The selection is automatically active for the next and last step, I did not need to do anything to activate it. And sorry, no marching ant display, just a tiny yellow line. But hey, thanks to Wayne for the great software!</li>
+	<li>I then used the Analyze... Analyze Particles dialog. Here is a screenshot of the options I set for this demo:<a href="../../../../media/uploads/2012/08/Analyze-particles-dialog1.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/Analyze-particles-dialog1.jpg" alt="Analyze-particles-dialog" width="276" height="292" loading="lazy" decoding="async"></a></li>
+	<li>Clicked on Ok... and... woah! That was fast counting :-) After finishing, ImageJ shows the overlay with little numbers on each bird. This is great to check that only birds were counted, and the trees didn&#039;t do any damage to our census. For me it looked good:<a href="../../../../media/uploads/2012/08/CR_rooks_DSC9548_counted.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/CR_rooks_DSC9548_counted-512x355.jpg" alt="Rooks census" width="512" height="355" loading="lazy" decoding="async"></a></li>
+</ol><p>The window labelled &quot;Results&quot; showed a table style list of all birds found - and scrolling down shows the total number: <strong>535. </strong>Had you asked me to estimate before... I know I was surprised when I saw the result, I probably would have guessed only half that number!</p>
+<p><em><span>The cure for boredom is curiosity.  There is no cure for curiosity. - <span>Dorothy Parker </span></span></em></p>
+<p><em><span><span><a href="../../../../media/uploads/2012/08/CR_rooks_DSC9562.jpg" rel="noreferrer"><img src="../../../../media/uploads/2012/08/CR_rooks_DSC9562-340x512.jpg" alt="The rooks have landed" width="340" height="512" loading="lazy" decoding="async"></a></span></span></em></p></div><section class="comments" id="comments"><h2>Reader comments</h2><article id="comment-13458"><header><strong>Jamie Cox</strong> <time datetime="2013-02-10">10 Feb 2013</time></header><p>Thanks for this how-to! I used this to count the birds in a couple of photos on my Flickr page. The answer was over 3000 birds per photo. ImageJ and your instructions worked great. I used it on an iMac. One of the photos is here: http://www.flickr.com/photos/ajmexico/8417057305/in/photostream/ <br>
+<br>
+Pretty cool.</p></article><article id="comment-13613"><header><strong>christof</strong> <time datetime="2013-02-13">13 Feb 2013</time></header><p>Hi Jamie, thanks for the nice comment (which I had to dig from the spam filter, sorry for that)!<br>
+<br>
+Glad you could use the info, and nice photo, too!</p></article><article id="comment-18677"><header><strong>volker</strong> <time datetime="2013-05-16">16 May 2013</time></header><p>Hi,<br>
+we use this tool for professional bird counting. the maximum on one picture was 30k... :-) It´s nice to use ImageJ for that. Do you have seen some kind of donation button on the developers website? We would be pleased to reward the work.<br>
+<br>
+cheers</p></article><article id="comment-36123"><header><strong>christof</strong> <time datetime="2013-09-06">6 Sep 2013</time></header><p>Hi Volker, loved your comment - 30k :-)! <br>
+<br>
+But no, ImageJ seems to be government funded as it is hosted on a .gov domain. I suppose it&#039;s some research result made available!</p></article></section><nav class="post-nav" aria-label="Adjacent posts"><a href="../../../../2012/01/09/chris-mini-workshop-on-fine-art-printing-in-5-tweets/index.html"><span>Older post</span>Chris&#039; Mini-Workshop on Fine Art Printing, in 5 Tweets</a><a href="../../../../2012/09/18/how-to-use-the-latest-adobe-camera-raw-with-photoshop-cs3-e-g-for-the-olympus-e-p1/index.html"><span>Newer post</span>How to use the latest Adobe Camera Raw with Photoshop CS3, e.g. for the Olympus E-P1</a></nav></article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Alpenglow · 2008–2013</span><a href="../../../../imprint/index.html">Imprint &amp; credits</a></div></footer>
+</body>
+</html>
