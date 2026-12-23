@@ -1,6 +1,6 @@
 # Alpenglow
 
-Static archive of Christof Ruch’s nature photography blog. The January 6, 2014 WordPress backup contains 68 public posts dated 2008–2013 and six published pages. The archive brings back 54 approved reader comments and 57 photos across ten SimpleViewer galleries, rebuilt in HTML. The homepage uses a Lofoten photograph from the original site’s headers.
+Static archive of Christof Ruch’s nature photography blog. The January 6, 2014 WordPress backup supplied 68 public posts dated 2008-2013 and six published pages. The January 26 backup added the Lightroom Birding Plugin page and two reader comments. The archive now contains seven published pages, 56 approved reader comments and 57 photos across ten SimpleViewer galleries rebuilt in HTML. The homepage uses a Lofoten photograph from the original site’s headers.
 
 ## Browse locally
 
@@ -22,7 +22,7 @@ The dated WordPress permalinks still work under the project prefix. Links betwee
 
 ## Restoration notes
 
-- The Alpenglow photo archive supplied 20 missing uploads that are now restored. The [missing-media list](MISSING-MEDIA.md) tracks the five uploads still represented by placeholders. Competition photographs link to the Natural History Museum. Screenshots containing third-party maps are omitted.
+- The Alpenglow photo archive supplied 20 missing uploads. The Dropbox backup supplied the [last five missing uploads](MISSING-MEDIA.md) and the Lightroom Birding Plugin illustrations. Competition photographs link to the Natural History Museum. Screenshots containing third-party maps are omitted.
 - The archived Imprint retains the original licensing notice. Its old contact image and tracking-policy text were removed, as were the obsolete contact address on About, legacy software downloads, GPS tracks and the old FeedBurner link.
 - Reader comments are shown in date order as plain text with their public display names. The database, drafts, spam, account details, commenter contact fields, and the separate family gallery are outside the archive.
 - One restored JPEG had embedded GPS coordinates. Those tags were removed from the archived copy.
