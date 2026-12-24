@@ -14,6 +14,8 @@ PHP serves the files for this optional local preview. The website itself is plai
 
 ## Publish on GitHub Pages
 
+After adding, moving or removing pages, run `python sitemap.py` with Python 3.9 or later and commit `docs/sitemap.xml` with the changes.
+
 1. Push the repository to GitHub on the `main` branch.
 2. Open **Settings → Pages** and choose **Deploy from a branch**.
 3. Select **main** and **/docs**, then save. GitHub displays the published URL after deployment.
